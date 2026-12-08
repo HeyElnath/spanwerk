@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spanwerk – NC-Daten &amp; Rüstpläne</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <form id="login-form" class="login-card">
+      <div class="brand big"><span class="logo">⚙</span> Spanwerk</div>
+      <p class="muted">NC-Programme, Rüstpläne und Fertigungsdaten – versioniert und freigegeben.</p>
+      <label>Benutzername<input name="username" autocomplete="username" required autofocus></label>
+      <label>Passwort<input name="password" type="password" autocomplete="current-password" required></label>
+      <div id="login-error" class="error-text"></div>
+      <button class="btn primary block" type="submit">Anmelden</button>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <a class="brand" href="#/"><span class="logo">⚙</span> Spanwerk <span id="company" class="company"></span></a>
+      <form id="search-form" class="search">
+        <input id="search-input" type="search" placeholder="Suchen: Kunde, Auftrag, Teilenummer, Dateiname, Inhalt (z. B. T12, G54) …" autocomplete="off">
+      </form>
+      <label class="shop-toggle" title="Werkstattansicht: nur freigegebene Stände anzeigen">
+        <input type="checkbox" id="shop-mode"> Werkstatt
+      </label>
+      <div class="user-menu">
+        <button id="user-btn" class="btn ghost"></button>
+        <div id="user-dropdown" class="dropdown hidden">
+          <a href="#" data-act="password">Passwort ändern</a>
+          <a href="#" data-act="logout">Abmelden</a>
+        </div>
+      </div>
+    </header>
+    <aside class="sidebar">
+      <nav class="mainnav">
+        <a href="#/" data-nav="dashboard">▦ Übersicht</a>
+        <a href="#/machines" data-nav="machines">⚒ Maschinen</a>
+        <a href="#/audit" data-nav="audit">☰ Verlauf</a>
+        <a href="#/users" data-nav="users" class="admin-only">👤 Benutzer</a>
+        <a href="#/settings" data-nav="settings" class="admin-only">⚙ Einstellungen</a>
+      </nav>
+      <div class="tree-head">
+        <span>Kunden · Projekte · Aufträge</span>
+        <button id="add-customer" class="icon-btn editor-only" title="Neuer Kunde">＋</button>
+      </div>
+      <input id="tree-filter" class="tree-filter" placeholder="Filtern …">
+      <div id="tree" class="tree"></div>
+    </aside>
+    <main id="main" class="main"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts"></div>
+  <script src="nc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
